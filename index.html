@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroDazed Studio | Premium FiveM Maps, MLOs, Peds &amp; Props</title>
+  <meta name="description" content="FPS-first FiveM MLOs, shells, custom peds, and 3D props by ZeroDazed Studio (Est. 2020). Instant Cfx.re Portal delivery via Tebex." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root {
+      --bg: #090b12;
+      --surface: #111422;
+      --surface-2: #171b2e;
+      --border: #232842;
+      --accent: #ed6646;
+      --accent-hover: #f27a5d;
+      --ice: #7dd3fc;
+      --emerald: #10b981;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(60% 50% at 75% 20%, rgba(237, 102, 70, 0.14) 0%, rgba(9, 11, 18, 0) 70%),
+        radial-gradient(50% 45% at 20% 10%, rgba(125, 211, 252, 0.10) 0%, rgba(9, 11, 18, 0) 70%);
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(237, 102, 70, 0.55);
+      box-shadow: 0 18px 40px -18px rgba(237, 102, 70, 0.28);
+    }
+    .drawer-enter { transform: translateX(0); }
+    .drawer-exit { transform: translateX(100%); }
+    .tebex-desc p { margin-bottom: 0.6rem; }
+    .tebex-desc ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 0.6rem; }
+    .tebex-desc a { color: #7dd3fc; text-decoration: underline; }
+    .tebex-desc img { max-width: 100%; border-radius: 0.5rem; margin: 0.5rem 0; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#ed6646]/30 selection:text-white">
+
+  <!-- CHECKOUT COMPLETE BANNER -->
+  <div id="checkoutCompleteBanner" class="hidden bg-[#10b981]/15 border-b border-[#10b981]/40 px-4 py-3 text-center text-xs sm:text-sm text-[#a7f3d0]">
+    <span class="font-bold text-white">Thank you for your purchase!</span> Your packages are delivered automatically to your
+    <a href="https://portal.cfx.re/assets/granted-assets" target="_blank" rel="noopener noreferrer" class="underline font-bold text-white">Cfx.re Portal (Granted Assets)</a>.
+  </div>
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#111422] border-b border-[#232842] text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-slate-300">
+      <span class="inline-flex items-center gap-1.5 text-[#7dd3fc] font-semibold">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#7dd3fc] animate-pulse"></span>
+        Winter &amp; New Year Sale
+      </span>
+      <span class="text-slate-500">·</span>
+      <span>Get <strong class="text-white">20% OFF</strong> with code</span>
+      <button id="topCouponBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#ed6646]/15 border border-[#ed6646]/40 text-[#ed6646] font-bold tracking-wide hover:bg-[#ed6646]/25 transition">
+        NEWYEAR20
+        <i data-lucide="copy" class="w-3 h-3"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#090b12]/85 backdrop-blur-xl border-b border-[#232842]/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 shrink-0 group">
+        <svg viewBox="0 0 120 52" class="h-7 w-auto" aria-label="ZeroDazed Studio Emblem">
+          <rect x="2" y="2" width="116" height="48" rx="24" fill="#ffffff" />
+          <polygon points="33,12 97,12 87,40 23,40" fill="#090b12" />
+          <ellipse cx="60" cy="26" rx="20" ry="9.5" fill="#ffffff" />
+        </svg>
+        <div class="leading-none">
+          <div class="text-sm sm:text-base font-extrabold tracking-tight text-white group-hover:text-[#ed6646] transition">ZERODAZED</div>
+          <div class="text-[10px] font-semibold tracking-[0.2em] text-slate-400">STUDIO</div>
+        </div>
+      </a>
+
+      <nav id="desktopNav" class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-300">
+        <a href="#hero" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Home</a>
+        <a href="#catalog" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Store</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">FAQ</a>
+        <a href="https://discord.gg/K2qPb345TV" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition">Discord</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="loginBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#111422] border border-[#232842] text-slate-200 hover:border-[#ed6646]/60 hover:text-white transition">
+          <i data-lucide="user" class="w-3.5 h-3.5 text-[#ed6646]"></i>
+          <span id="loginBtnText">Login with FiveM</span>
+        </button>
+
+        <button id="cartOpenBtn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#ed6646] hover:bg-[#f27a5d] text-white transition shadow-lg shadow-[#ed6646]/20">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#090b12] text-white text-[10px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative hero-glow grid-bg border-b border-[#232842]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111422] border border-[#232842] text-xs font-semibold text-[#7dd3fc]">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#ed6646]"></i>
+            <span>PREMIUM FIVEM 3D RESOURCES · EST. 2020</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.08]">
+            Take your server <span class="text-[#ed6646]">beyond limits</span> with ZeroDazed
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+            Carefully crafted FiveM MLOs, shells, custom peds, and props focused on FPS-first optimization, clean collisions, and instant Cfx.re Portal delivery.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalog" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ed6646] hover:bg-[#f27a5d] text-white text-sm font-bold transition shadow-lg shadow-[#ed6646]/25">
+              <span>Browse Products</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://discord.gg/K2qPb345TV" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#111422] hover:bg-[#171b2e] border border-[#232842] text-white text-sm font-semibold transition">
+              <i data-lucide="message-circle" class="w-4 h-4 text-[#7dd3fc]"></i>
+              <span>Join Discord</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-[#232842]/80 max-w-md">
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">20+</div>
+              <div class="text-xs text-slate-400">Custom Releases</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white">500+</div>
+              <div class="text-xs text-slate-400">Server Owners</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#10b981]">FPS-First</div>
+              <div class="text-xs text-slate-400">Clean LODs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden border border-[#232842] bg-[#111422] shadow-2xl shadow-black/60">
+            <img src="assets/studio-hero.jpg" alt="ZeroDazed Studio 3D Showcase" class="w-full h-auto block object-cover" />
+            <div class="p-4 sm:p-5 bg-gradient-to-t from-[#090b12] via-[#111422] to-[#111422]/90 border-t border-[#232842] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>
+                <div>
+                  <div class="text-xs font-bold text-white">Instant Cfx.re Keymaster Delivery</div>
+                  <div class="text-[11px] text-slate-400">ESX · QBCore · QBox · Standalone Ready</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#171b2e] border border-[#232842] text-[11px] font-semibold text-[#7dd3fc]">Live Tebex Store</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP-SELLING CAROUSEL -->
+  <section class="py-12 sm:py-16 border-b border-[#232842]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#ed6646] mb-1">Live Storefront</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Featured Releases</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="carouselPrev" type="button" class="p-2.5 rounded-xl bg-[#111422] border border-[#232842] text-slate-300 hover:text-white hover:border-[#ed6646]/60 transition" aria-label="Scroll left">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="carouselNext" type="button" class="p-2.5 rounded-xl bg-[#111422] border border-[#232842] text-slate-300 hover:text-white hover:border-[#ed6646]/60 transition" aria-label="Scroll right">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="topSellingTrack" class="flex gap-5 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory scroll-smooth">
+        <div class="text-sm text-slate-400 py-8">Loading live Tebex packages...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE GANG HQ SPOTLIGHT -->
+  <section class="py-10 sm:py-14 border-b border-[#232842]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="rounded-2xl overflow-hidden border border-[#232842] bg-gradient-to-br from-[#131729] via-[#111422] to-[#1a1524] grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 p-6 sm:p-10 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10b981]/15 border border-[#10b981]/30 text-[#10b981] text-xs font-bold">
+            FREE COMMUNITY RELEASE · 3 MLOs
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+            Unlock <span class="text-[#ed6646]">Gang HQ MLO Bundle</span> for Free
+          </h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Test ZeroDazed Studio optimization directly on your server before buying. Includes custom Grove Street, Ballas, and Vagos gang interiors with clean collisions and zero FPS drop.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button id="claimFreeBundleBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] text-[#052e16] font-extrabold text-sm transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Claim Free Bundle</span>
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-6 h-full">
+          <img src="assets/gang-hq-bundle.jpg" alt="Gang HQ MLO Bundle" class="w-full h-full object-cover block" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL LIVE CATALOG -->
+  <section id="catalog" class="py-12 sm:py-16 border-b border-[#232842]/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#7dd3fc] mb-1">Tebex Live Catalog</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">All ZeroDazed Packages</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 sm:flex-initial">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="text" placeholder="Search maps, peds, props..." class="w-full sm:w-60 pl-9 pr-3 py-2 rounded-xl bg-[#111422] border border-[#232842] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#ed6646]" />
+          </div>
+          <select id="sortSelect" class="px-3 py-2 rounded-xl bg-[#111422] border border-[#232842] text-sm text-slate-200 focus:outline-none focus:border-[#ed6646]">
+            <option value="featured">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Category Tabs from Tebex -->
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2 mb-8"></div>
+
+      <!-- Error / Loading States -->
+      <div id="catalogError" class="hidden p-6 rounded-2xl bg-rose-950/30 border border-rose-500/40 text-center space-y-3 mb-6">
+        <div class="text-sm font-bold text-rose-200">Could not load live packages from Tebex.</div>
+        <button id="retryLoadBtn" type="button" class="px-4 py-2 rounded-lg bg-[#ed6646] text-white text-xs font-bold">Retry</button>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div id="emptyCatalog" class="hidden text-center py-14 rounded-2xl bg-[#111422] border border-[#232842]">
+        <div class="text-base font-bold text-white mb-1">No matching packages found</div>
+        <p class="text-xs text-slate-400 mb-4">Try clearing your search or switching categories.</p>
+        <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-lg bg-[#ed6646] text-white text-xs font-bold">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section id="faq" class="py-12 sm:py-16 border-b border-[#232842]/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <div class="text-xs font-bold uppercase tracking-[0.18em] text-[#7dd3fc] mb-1">FAQ</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Frequently Asked Questions</h2>
+      </div>
+      <div id="faqList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 sm:py-16 bg-[#07090f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="p-6 sm:p-8 rounded-2xl bg-[#111422] border border-[#232842] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h3 class="text-xl font-extrabold text-white mb-1">Need help or a custom MLO commission?</h3>
+          <p class="text-sm text-slate-400">Open a ticket on our Discord server for installation help, retextures, or exclusive custom builds.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="https://discord.gg/K2qPb345TV" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] text-white text-sm font-bold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Join Discord</span>
+          </a>
+          <a href="https://www.youtube.com/@zerodazedstudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#171b2e] hover:bg-[#232842] border border-[#2c3354] text-white text-sm font-semibold transition">
+            <i data-lucide="play-circle" class="w-4 h-4 text-[#ed6646]"></i>
+            <span>YouTube Showcases</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#232842]/80 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+          <span>© 2026 ZeroDazed Studio · Est. 2020</span>
+        </div>
+        <div>Powered by Tebex · Not affiliated with Rockstar Games or Cfx.re</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#0e111d] border-l border-[#232842] shadow-2xl flex flex-col drawer-exit transition-transform duration-300">
+    <div class="px-5 py-4 border-b border-[#232842] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-[#ed6646]"></i>
+        <h3 class="text-base font-extrabold text-white">Your Cart</h3>
+      </div>
+      <button id="cartCloseBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition" aria-label="Close cart">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-[#232842] bg-[#0b0d17] space-y-4">
+      <div class="flex gap-2">
+        <input id="couponInput" type="text" placeholder="Coupon code (e.g. NEWYEAR20)" class="flex-1 px-3 py-2 rounded-lg bg-[#111422] border border-[#232842] text-xs text-white uppercase placeholder:normal-case placeholder-slate-500 focus:outline-none focus:border-[#ed6646]" />
+        <button id="applyCouponBtn" type="button" class="px-3.5 py-2 rounded-lg bg-[#171b2e] hover:bg-[#232842] border border-[#2c3354] text-xs font-bold text-white transition">Apply</button>
+      </div>
+      <div id="activeCouponsBox" class="hidden flex flex-wrap gap-2"></div>
+      <div id="couponStatus" class="hidden text-xs font-semibold"></div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-400">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">€0.00</span>
+        </div>
+        <div id="cartTaxRow" class="hidden flex justify-between text-slate-400 text-xs">
+          <span>Sales Tax</span>
+          <span id="cartTax">€0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-white pt-2 border-t border-[#232842]">
+          <span>Total</span>
+          <span id="cartTotal">€0.00</span>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" type="button" class="w-full py-3 rounded-xl bg-[#ed6646] hover:bg-[#f27a5d] disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-extrabold transition shadow-lg shadow-[#ed6646]/20 flex items-center justify-center gap-2">
+        <i data-lucide="lock" class="w-4 h-4"></i>
+        <span>Proceed to Tebex Checkout</span>
+      </button>
+      <p class="text-[11px] text-center text-slate-500">Secure checkout powered by Tebex · Instant Cfx.re Portal delivery</p>
+    </div>
+  </aside>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-[#111422] border border-[#232842] overflow-hidden shadow-2xl">
+      <div class="relative shrink-0">
+        <img id="modalImg" src="" alt="" class="w-full aspect-video object-cover block bg-[#090b12]" />
+        <button id="modalCloseBtn" type="button" class="absolute top-3 right-3 p-2 rounded-full bg-[#090b12]/80 text-white hover:bg-[#ed6646] transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <div id="modalBadges" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-white"></h3>
+          <div id="modalPrice" class="text-xl font-extrabold text-[#ed6646] shrink-0"></div>
+        </div>
+        <div id="modalDesc" class="tebex-desc text-sm text-slate-300 leading-relaxed"></div>
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-[#232842]">
+          <button id="modalAddBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#ed6646] hover:bg-[#f27a5d] text-white text-sm font-extrabold transition">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span>Add to Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-[#171b2e] border border-[#ed6646]/60 text-white text-xs font-semibold shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // ZERODAZED STUDIO — LIVE TEBEX HEADLESS API CONFIGURATION
+    // =========================================================================
+    const TEBEX_PUBLIC_TOKEN = 'nla7-ac7e94dc966285a6b04926c3b5fb1db9b8ec5dc0';
+    const API_ACCOUNT = `https://headless.tebex.io/api/accounts/${TEBEX_PUBLIC_TOKEN}`;
+    const API_BASKETS = 'https://headless.tebex.io/api/baskets';
+    const LS_BASKET_KEY = 'zd_tebex_basket_ident_v1';
+    const LS_PENDING_PKG = 'zd_tebex_pending_pkg_v1';
+
+    const FAQS = [
+      { q: 'How are products delivered after purchase?', a: 'Instantly. Once payment completes through Tebex Checkout, your package is automatically granted to your Cfx.re Portal (Keymaster) under Granted Assets.' },
+      { q: 'What is the difference between Escrow and Open Source?', a: 'Escrow packages are protected via FiveM Asset Escrow, while Open Source packages provide unlocked .ydr/.ytd files for full customization.' },
+      { q: 'Which FiveM frameworks are supported?', a: 'All ZeroDazed maps, shells, peds, and props are 100% Standalone and work seamlessly with ESX, QBCore, QBox, or custom frameworks.' },
+      { q: 'Will these maps hurt my server FPS?', a: 'No. Every release is built FPS-first with clean LODs, separated .ybn/.ydr structures, and compressed textures.' },
+      { q: 'Where do I get support or request a custom MLO?', a: 'Join our Discord server (discord.gg/K2qPb345TV) and open a ticket — ZeroRespect responds directly for installation help or custom commissions.' }
+    ];
+
+    const state = {
+      categories: [],
+      packages: [],
+      activeCategory: 'all',
+      search: '',
+      sort: 'featured',
+      basket: null,
+      activeModalPkgId: null
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function fmtMoney(val, currency = 'EUR') {
+      const n = Number(val || 0);
+      if (n <= 0) return 'FREE';
+      const sym = currency === 'USD' ? '$' : currency === 'GBP' ? '£' : '€';
+      return sym + n.toFixed(2);
+    }
+
+    function safeLSGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+    function safeLSSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+    function safeLSDel(k) { try { localStorage.removeItem(k); } catch {} }
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(json.detail || json.message || `HTTP ${res.status}`);
+        err.status = res.status;
+        err.body = json;
+        throw err;
+      }
+      return json;
+    }
+
+    // 1. Load live Categories & Packages from Tebex Headless API
+    async function loadStoreData() {
+      const errBox = document.getElementById('catalogError');
+      errBox.classList.add('hidden');
+      try {
+        const res = await apiFetch(`${API_ACCOUNT}/categories?includePackages=1`);
+        const cats = (res.data || []).filter(c => (c.packages && c.packages.length > 0));
+        state.categories = cats;
+        const flat = [];
+        const seen = new Set();
+        for (const c of cats) {
+          for (const p of (c.packages || [])) {
+            if (!seen.has(p.id)) {
+              seen.add(p.id);
+              flat.push({ ...p, _catId: String(c.id), _catName: c.name });
+            }
+          }
+        }
+        state.packages = flat;
+        renderCategoryTabs();
+        renderTopSelling();
+        renderCatalog();
+      } catch (e) {
+        console.error('Tebex load error:', e);
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    // 2. Ensure a live Tebex Basket exists
+    async function ensureBasket() {
+      if (state.basket && state.basket.ident && !state.basket.complete) {
+        return state.basket;
+      }
+      const savedIdent = safeLSGet(LS_BASKET_KEY);
+      if (savedIdent) {
+        try {
+          const res = await apiFetch(`${API_ACCOUNT}/baskets/${savedIdent}`);
+          if (res.data && !res.data.complete) {
+            state.basket = res.data;
+            renderCart();
+            return state.basket;
+          }
+        } catch {
+          safeLSDel(LS_BASKET_KEY);
+        }
+      }
+      const origin = window.location.origin + window.location.pathname;
+      const res = await apiFetch(`${API_ACCOUNT}/baskets`, {
+        method: 'POST',
+        body: JSON.stringify({
+          complete_url: `${origin}?checkout=complete`,
+          cancel_url: `${origin}?checkout=cancelled`,
+          complete_auto_redirect: true
+        })
+      });
+      state.basket = res.data;
+      safeLSSet(LS_BASKET_KEY, state.basket.ident);
+      renderCart();
+      return state.basket;
+    }
+
+    // 3. Redirect user to FiveM Cfx.re OAuth for basket authorization
+    async function startFiveMAuth(pendingPkgId = null) {
+      try {
+        const basket = await ensureBasket();
+        if (pendingPkgId) safeLSSet(LS_PENDING_PKG, String(pendingPkgId));
+        const returnUrl = encodeURIComponent(window.location.href.split('?')[0]);
+        const authLinks = await apiFetch(`${API_ACCOUNT}/baskets/${basket.ident}/auth?returnUrl=${returnUrl}`);
+        if (Array.isArray(authLinks) && authLinks.length > 0 && authLinks[0].url) {
+          window.location.href = authLinks[0].url;
+        } else {
+          showToast('FiveM login link unavailable right now.');
+        }
+      } catch (e) {
+        showToast('Auth error: ' + e.message);
+      }
+    }
+
+    // 4. Add Package to Live Tebex Basket (auto-triggers FiveM login if required)
+    async function addToCart(pkgId) {
+      try {
+        const basket = await ensureBasket();
+        if (!basket.username) {
+          showToast('Redirecting to FiveM login...');
+          await startFiveMAuth(pkgId);
+          return;
+        }
+        const res = await apiFetch(`${API_BASKETS}/${basket.ident}/packages`, {
+          method: 'POST',
+          body: JSON.stringify({ package_id: pkgId, quantity: 1 })
+        });
+        state.basket = res.data;
+        renderCart();
+        openCart();
+        showToast('Added to your Tebex cart!');
+      } catch (e) {
+        const msg = (e.message || '').toLowerCase();
+        if (e.status === 422 && (msg.includes('login') || msg.includes('auth') || msg.includes('user'))) {
+          showToast('Please sign in with FiveM to add items...');
+          await startFiveMAuth(pkgId);
+        } else {
+          showToast('Could not add item: ' + e.message);
+        }
+      }
+    }
+
+    async function removeFromCart(pkgId) {
+      if (!state.basket) return;
+      try {
+        const res = await apiFetch(`${API_BASKETS}/${state.basket.ident}/packages/remove`, {
+          method: 'POST',
+          body: JSON.stringify({ package_id: pkgId })
+        });
+        state.basket = res.data;
+        renderCart();
+        showToast('Removed from cart');
+      } catch (e) {
+        showToast('Remove failed: ' + e.message);
+      }
+    }
+
+    async function applyCoupon(code) {
+      const status = document.getElementById('couponStatus');
+      status.classList.remove('hidden');
+      try {
+        const basket = await ensureBasket();
+        await apiFetch(`${API_ACCOUNT}/baskets/${basket.ident}/coupons`, {
+          method: 'POST',
+          body: JSON.stringify({ coupon_code: code })
+        });
+        const refreshed = await apiFetch(`${API_ACCOUNT}/baskets/${basket.ident}`);
+        state.basket = refreshed.data;
+        status.className = 'text-xs font-semibold text-[#10b981]';
+        status.textContent = `Coupon "${code}" applied!`;
+        renderCart();
+      } catch (e) {
+        status.className = 'text-xs font-semibold text-rose-400';
+        status.textContent = e.message || 'Invalid or inactive coupon code.';
+      }
+    }
+
+    async function removeCoupon(code) {
+      if (!state.basket) return;
+      try {
+        await apiFetch(`${API_ACCOUNT}/baskets/${state.basket.ident}/coupons/remove`, {
+          method: 'POST',
+          body: JSON.stringify({ coupon_code: code })
+        });
+        const refreshed = await apiFetch(`${API_ACCOUNT}/baskets/${state.basket.ident}`);
+        state.basket = refreshed.data;
+        renderCart();
+        showToast(`Removed coupon ${code}`);
+      } catch (e) {
+        showToast('Could not remove coupon: ' + e.message);
+      }
+    }
+
+    function renderCategoryTabs() {
+      const box = document.getElementById('categoryTabs');
+      const allBtn = `<button type="button" data-cat="all" class="cat-tab px-4 py-2 rounded-xl text-xs font-bold ${state.activeCategory === 'all' ? 'bg-[#ed6646] text-white' : 'bg-[#111422] border border-[#232842] text-slate-300 hover:text-white'} transition">All Packages (${state.packages.length})</button>`;
+      const catBtns = state.categories.map(c => {
+        const id = String(c.id);
+        const active = state.activeCategory === id;
+        return `<button type="button" data-cat="${id}" class="cat-tab px-4 py-2 rounded-xl text-xs font-bold ${active ? 'bg-[#ed6646] text-white' : 'bg-[#111422] border border-[#232842] text-slate-300 hover:text-white'} transition">${c.name} (${c.packages.length})</button>`;
+      }).join('');
+      box.innerHTML = allBtn + catBtns;
+    }
+
+    function renderTopSelling() {
+      const track = document.getElementById('topSellingTrack');
+      const list = state.packages.slice(0, 8);
+      track.innerHTML = list.map(p => `
+        <article class="snap-start shrink-0 w-[290px] sm:w-[320px] rounded-2xl overflow-hidden bg-[#111422] border border-[#232842] card-hover flex flex-col">
+          <div class="relative aspect-video overflow-hidden cursor-pointer bg-[#090b12]" data-open-modal="${p.id}">
+            ${p.image ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" />` : `<div class="w-full h-full flex items-center justify-center text-slate-600 text-xs">No Cover</div>`}
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-[#ed6646]/15 text-[#ed6646] border border-[#ed6646]/30 mb-2">${p._catName}</span>
+              <h3 class="text-sm font-extrabold text-white line-clamp-1 cursor-pointer hover:text-[#ed6646] transition" data-open-modal="${p.id}">${p.name}</h3>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-[#232842]/80">
+              <span class="text-base font-black ${Number(p.total_price) <= 0 ? 'text-[#10b981]' : 'text-white'}">${fmtMoney(p.total_price, p.currency)}</span>
+              <button type="button" data-add-cart="${p.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#171b2e] hover:bg-[#ed6646] border border-[#2c3354] hover:border-[#ed6646] text-xs font-bold text-white transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyCatalog');
+      const q = state.search.trim().toLowerCase();
+
+      let list = state.packages.filter(p => {
+        const catOk = state.activeCategory === 'all' || p._catId === state.activeCategory;
+        const searchOk = !q || p.name.toLowerCase().includes(q) || p._catName.toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => Number(a.total_price) - Number(b.total_price));
+      else if (state.sort === 'price-desc') list.sort((a, b) => Number(b.total_price) - Number(a.total_price));
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => `
+        <article class="rounded-2xl overflow-hidden bg-[#111422] border border-[#232842] card-hover flex flex-col">
+          <div class="relative aspect-video overflow-hidden cursor-pointer bg-[#090b12]" data-open-modal="${p.id}">
+            ${p.image ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" />` : `<div class="w-full h-full flex items-center justify-center text-slate-600 text-xs">No Cover</div>`}
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase ${Number(p.total_price) <= 0 ? 'bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30' : 'bg-[#ed6646]/15 text-[#ed6646] border border-[#ed6646]/30'}">${p._catName}</span>
+              <h3 class="text-base font-extrabold text-white cursor-pointer hover:text-[#ed6646] transition" data-open-modal="${p.id}">${p.name}</h3>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#232842]/80">
+              <div class="text-lg font-black ${Number(p.total_price) <= 0 ? 'text-[#10b981]' : 'text-white'}">${fmtMoney(p.total_price, p.currency)}</div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-open-modal="${p.id}" class="px-3 py-2 rounded-lg bg-[#171b2e] hover:bg-[#232842] border border-[#2c3354] text-xs font-semibold text-slate-200 transition">Details</button>
+                <button type="button" data-add-cart="${p.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#ed6646] hover:bg-[#f27a5d] text-xs font-bold text-white transition">
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                  <span>Add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderCart() {
+      const b = state.basket;
+      const loginText = document.getElementById('loginBtnText');
+      if (b && b.username) loginText.textContent = b.username;
+
+      const pkgs = (b && b.packages) ? b.packages : [];
+      const totalQty = pkgs.reduce((s, p) => s + (p.in_basket ? p.in_basket.quantity : 1), 0);
+      document.getElementById('cartCountBadge').textContent = String(totalQty);
+
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (pkgs.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-12 h-12 rounded-2xl bg-[#171b2e] border border-[#232842] flex items-center justify-center mb-3">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <div class="text-sm font-bold text-white mb-1">Your cart is empty</div>
+            <p class="text-xs text-slate-400 max-w-[220px]">Browse ZeroDazed maps, custom peds, or props to get started.</p>
+          </div>
+        `;
+        document.getElementById('cartSubtotal').textContent = '€0.00';
+        document.getElementById('cartTaxRow').classList.add('hidden');
+        document.getElementById('cartTotal').textContent = '€0.00';
+        document.getElementById('activeCouponsBox').classList.add('hidden');
+        checkoutBtn.disabled = true;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = pkgs.map(p => {
+        const qty = p.in_basket ? p.in_basket.quantity : 1;
+        const unit = p.in_basket ? p.in_basket.price : p.total_price;
+        return `
+          <div class="p-3 rounded-xl bg-[#111422] border border-[#232842] flex gap-3 items-center">
+            ${p.image ? `<img src="${p.image}" alt="${p.name}" class="w-20 h-12 rounded-lg object-cover shrink-0 border border-[#232842]" />` : ''}
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-white truncate">${p.name}</div>
+              <div class="text-xs font-extrabold text-[#ed6646] mt-0.5">${fmtMoney(unit * qty, b.currency)} <span class="text-slate-400 font-normal">× ${qty}</span></div>
+              <button type="button" data-remove-cart="${p.id}" class="mt-1 text-[11px] text-slate-400 hover:text-rose-400">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const couponsBox = document.getElementById('activeCouponsBox');
+      if (b.coupons && b.coupons.length > 0) {
+        couponsBox.classList.remove('hidden');
+        couponsBox.innerHTML = b.coupons.map(c => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#10b981]/15 border border-[#10b981]/30 text-[#10b981] text-xs font-bold">
+            ${c.code}
+            <button type="button" data-remove-coupon="${c.code}" class="hover:text-white">&times;</button>
+          </span>
+        `).join('');
+      } else {
+        couponsBox.classList.add('hidden');
+      }
+
+      document.getElementById('cartSubtotal').textContent = fmtMoney(b.base_price, b.currency);
+      if (Number(b.sales_tax) > 0) {
+        document.getElementById('cartTaxRow').classList.remove('hidden');
+        document.getElementById('cartTax').textContent = fmtMoney(b.sales_tax, b.currency);
+      } else {
+        document.getElementById('cartTaxRow').classList.add('hidden');
+      }
+      document.getElementById('cartTotal').textContent = fmtMoney(b.total_price, b.currency);
+      checkoutBtn.disabled = false;
+      lucide.createIcons();
+    }
+
+    function openCart() {
+      const ov = document.getElementById('cartOverlay');
+      const dr = document.getElementById('cartDrawer');
+      ov.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        ov.classList.remove('opacity-0');
+        dr.classList.remove('drawer-exit');
+        dr.classList.add('drawer-enter');
+      });
+    }
+
+    function closeCart() {
+      const ov = document.getElementById('cartOverlay');
+      const dr = document.getElementById('cartDrawer');
+      ov.classList.add('opacity-0');
+      dr.classList.remove('drawer-enter');
+      dr.classList.add('drawer-exit');
+      setTimeout(() => ov.classList.add('hidden'), 250);
+    }
+
+    function openProductModal(pkgId) {
+      const p = state.packages.find(x => String(x.id) === String(pkgId));
+      if (!p) return;
+      state.activeModalPkgId = p.id;
+      document.getElementById('modalImg').src = p.image || '';
+      document.getElementById('modalImg').alt = p.name;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalPrice').textContent = fmtMoney(p.total_price, p.currency);
+      document.getElementById('modalBadges').innerHTML = `<span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#ed6646]/15 text-[#ed6646] border border-[#ed6646]/30">${p._catName}</span>`;
+      document.getElementById('modalDesc').innerHTML = p.description || '<p>Instant Cfx.re Portal delivery via Tebex.</p>';
+      const m = document.getElementById('productModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      const m = document.getElementById('productModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderFaq() {
+      document.getElementById('faqList').innerHTML = FAQS.map((item, idx) => `
+        <div class="rounded-2xl bg-[#111422] border border-[#232842] overflow-hidden">
+          <button type="button" data-faq-toggle="${idx}" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] transition">
+            <span class="text-sm sm:text-base font-bold text-white">${item.q}</span>
+            <i data-lucide="chevron-down" id="faqIcon-${idx}" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div id="faqBody-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-4 text-sm text-slate-400 leading-relaxed border-t border-[#232842]/60 pt-3">${item.a}</div>
+        </div>
+      `).join('');
+    }
+
+    // Event Delegation
+    document.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add-cart]');
+      if (addBtn) { addToCart(addBtn.dataset.addCart); return; }
+
+      const remBtn = e.target.closest('[data-remove-cart]');
+      if (remBtn) { removeFromCart(remBtn.dataset.removeCart); return; }
+
+      const remCoup = e.target.closest('[data-remove-coupon]');
+      if (remCoup) { removeCoupon(remCoup.dataset.removeCoupon); return; }
+
+      const modalTrig = e.target.closest('[data-open-modal]');
+      if (modalTrig) { openProductModal(modalTrig.dataset.openModal); return; }
+
+      const tabBtn = e.target.closest('.cat-tab');
+      if (tabBtn) {
+        state.activeCategory = tabBtn.dataset.cat;
+        renderCategoryTabs();
+        renderCatalog();
+        return;
+      }
+
+      const faqBtn = e.target.closest('[data-faq-toggle]');
+      if (faqBtn) {
+        const idx = faqBtn.dataset.faqToggle;
+        document.getElementById('faqBody-' + idx).classList.toggle('hidden');
+        document.getElementById('faqIcon-' + idx).classList.toggle('rotate-180');
+      }
+    });
+
+    document.getElementById('topCouponBtn').addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText('NEWYEAR20').catch(() => {});
+      document.getElementById('couponInput').value = 'NEWYEAR20';
+      showToast('Copied coupon: NEWYEAR20');
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', () => startFiveMAuth());
+    document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+    document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+    document.getElementById('cartOverlay').addEventListener('click', closeCart);
+    document.getElementById('modalCloseBtn').addEventListener('click', closeProductModal);
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') closeProductModal();
+    });
+    document.getElementById('modalAddBtn').addEventListener('click', () => {
+      if (state.activeModalPkgId) {
+        const id = state.activeModalPkgId;
+        closeProductModal();
+        addToCart(id);
+      }
+    });
+
+    document.getElementById('claimFreeBundleBtn').addEventListener('click', () => {
+      const freePkg = state.packages.find(p => Number(p.total_price) <= 0);
+      if (freePkg) addToCart(freePkg.id);
+      else window.open('https://zero-dazed.tebex.io/package/7141756', '_blank');
+    });
+
+    document.getElementById('applyCouponBtn').addEventListener('click', () => {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (code) applyCoupon(code);
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (state.basket && state.basket.links && state.basket.links.checkout) {
+        window.location.href = state.basket.links.checkout;
+      } else {
+        showToast('Please sign in with FiveM and add an item first.');
+      }
+    });
+
+    document.getElementById('carouselPrev').addEventListener('click', () => {
+      document.getElementById('topSellingTrack').scrollBy({ left: -340, behavior: 'smooth' });
+    });
+    document.getElementById('carouselNext').addEventListener('click', () => {
+      document.getElementById('topSellingTrack').scrollBy({ left: 340, behavior: 'smooth' });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.search = '';
+      state.sort = 'featured';
+      state.activeCategory = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      renderCategoryTabs();
+      renderCatalog();
+    });
+    document.getElementById('retryLoadBtn').addEventListener('click', loadStoreData);
+
+    // Boot Sequence
+    async function boot() {
+      renderFaq();
+      lucide.createIcons();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('checkout') === 'complete') {
+        document.getElementById('checkoutCompleteBanner').classList.remove('hidden');
+        safeLSDel(LS_BASKET_KEY);
+      }
+
+      await loadStoreData();
+
+      // Restore basket & finish any pending Add-to-Cart after FiveM OAuth return
+      const savedIdent = safeLSGet(LS_BASKET_KEY);
+      if (savedIdent) {
+        try {
+          const res = await apiFetch(`${API_ACCOUNT}/baskets/${savedIdent}`);
+          if (res.data && !res.data.complete) {
+            state.basket = res.data;
+            renderCart();
+            const pending = safeLSGet(LS_PENDING_PKG);
+            if (pending && state.basket.username) {
+              safeLSDel(LS_PENDING_PKG);
+              await addToCart(pending);
+            }
+          }
+        } catch {
+          safeLSDel(LS_BASKET_KEY);
+        }
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
